@@ -1,6 +1,9 @@
 ## UI Layer (View)
 ### View: Visualforce
 クライアントへの出力(UIの提供を含む)を担う。HTML/PDF/Excel/JSONなど、様々な形式で出力結果を返す。
+### view_objects
+
+
 
 ## Application Layer (Controller)
 クライアントとのデータの入出力を制御する層
@@ -26,13 +29,17 @@
 * HTMLのフォームを表現（フォームのデータをControllerに渡したり、処理結果をフォームに出力する）
 * 入力チェックルールの宣言
 
-
-
 ### Helper
 Helperは、Controllerを補助する役割を担う。
 
+### observers
+### decorators
+### parameters
 
 ## Service Layer
+
+
+## Unit of Work
 
 
 
@@ -52,7 +59,23 @@ Domain Objectのコレクションのような位置づけであり、Domain Obj
 ### DomainObject
 Domain Objectはビジネスを行う上で必要な資源や、ビジネスを行っていく過程で発生するものを表現するモデルである。
 
+### models
+### mailers
+### callbacks
+### validators
+### policies
+### queries
+### services
+### value_objects
+### factories
 
+### Trigger
+### Trigger Handler
+
+
+## Selector Layer
+### query_factory
+### selector
 
 ## Infrastructure Layer
 データストア(RDBMSや、NoSQLなどのデータを格納する場所)への永続化や、メッセージの送信などを担う。
@@ -66,3 +89,5 @@ O/R Mapperは、データベースとEntityの相互マッピングを担う。
 Integration System Connectorは、 データベース以外のデータストア（メッセージングシステム、Key-Value-Store、Webサービス、既存システム、外部システムなど）との連携を担う。
 
 - [2.4. アプリケーションのレイヤ化 — TERASOLUNA Server Framework for Java (5.x) Development Guideline 5.4.1.RELEASE documentation](http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Overview/ApplicationLayering.html)
+- [中規模Web開発のためのMVC分割とレイヤアーキテクチャ - Qiita](https://qiita.com/yuku_t/items/961194a5443b618a4cac)
+
