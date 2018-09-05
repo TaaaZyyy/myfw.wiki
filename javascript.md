@@ -1,0 +1,57 @@
+# javascript基礎
+## コールバック関数
+ひとことで言うと、「引数として渡される関数」です。
+他関数の引数として使用し、特定のタイミングで実行させることができます。「あの処理が終わった後に、この関数を実行したい」など。
+
+### 引数の中で宣言(無名関数)
+```
+$('#trigger').click(function(e) {  // <-このfunctionがcallback
+  console.log(e.currentTarget);
+  return false;
+});
+```
+
+### 予め宣言済みの関数を使用
+#### 1. 引数なし
+```
+$('#trigger').click(showLog);
+```
+#### 2. 引数あり(function()をかませる)
+```
+myTurn(function() {
+  sacrificeCard('ブルーアイズホワイトドラゴン');
+});
+```
+#### 3. 引数あり(bind関数を使用)
+```
+myTurn(sacrificeCard.bind(null, 'ブルーアイズホワイトドラゴン'));
+```
+#### 4. 引数あり(呼び出し先の関数内で引数を設定)
+```
+function(callback, callback_arg) {
+  console.log('オレのターン!');
+  callback(callback_arg);
+};
+```
+
+
+
+## argumentsオブジェクト
+引数を配列のように扱える
+配列ではなく、Iterator扱い
+配列にするには
+`Array.prototype.slice.call(arguments)`
+
+## forEach
+```
+string.forEach((string, index) => {
+    message += string;
+    if (index < values.length) {
+      message += `<b>${values[index]}<b>`
+    }
+  });
+```
+
+
+
+## map関数
