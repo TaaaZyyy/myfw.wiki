@@ -14,9 +14,9 @@ var: 変数。関数スコープ: 関数の中であればブロックの外で�
 
 ```
 var materials = ['Hydrogen','Helium','Lithium','Beryllium'];
-
 console.log(materials.map(x => x.length));
-//                       引数   return句
+//                       ↑ 引数  ↑ 戻り値
+console.log(materials.map(x => {/* 処理 */}));
 ```
 
 
