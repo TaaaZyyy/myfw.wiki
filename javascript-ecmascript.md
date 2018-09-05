@@ -11,6 +11,15 @@ var: 変数。関数スコープ: 関数の中であればブロックの外で�
 3. 引数が複数あるか一つしかない場合、丸括弧は必須
 4. 中身が一部だけならば、処理内容の中括弧とreturnを省略できる
 5. 4のやり方でオブジェクトを戻り値にするときは、丸かっこを囲む必要がある。
+
+```
+var materials = ['Hydrogen','Helium','Lithium','Beryllium'];
+
+console.log(materials.map(x => x.length));
+//                       引数   return句
+```
+
+
 ### アロー関数のthis
 アロー関数のthisは親のthisを引き継ぐ
 アロー関数の注意点
