@@ -73,3 +73,27 @@ Stringでも同じことができる
 ```
 console.log(String.raw`あいう\nえお`);
 ```
+
+
+
+## プロパティ
+オブジェクトの各nameにあたる部分
+### 単独記述
+プロパティと変数名がおなじになることはよくある
+その場合省略して表記することができる
+
+### 計算表示(computed property name)
+computed = javascript処理
+[]は一種のエクスプレッション。動的に使用できる。プロパティ名をより柔軟に使用できる。
+```
+function getKey() {
+  return "place";
+}
+let person = {
+  firstname: "太郎",
+  [key]: "山田",
+  [getKey()]: "東京",
+  ["birth" + getKey()]: "北海道"
+};
+console.log(person);
+```
