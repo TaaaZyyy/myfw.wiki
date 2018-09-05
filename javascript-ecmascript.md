@@ -97,3 +97,20 @@ let person = {
 };
 console.log(person);
 ```
+
+### メソッド
+()に{}が続く場合、メソッドであることは明らか。
+ecmascriptでは:functionを省略できる。
+また、[]による動的表示もできる
+```
+let person = {
+  firstname: "taro",
+  age: 20,
+//  getOlder: function(){this.age++;}
+//  getOlder: () => {this.age++;}
+  getOlder(){this.age++;}
+// [getName()](){this.age++;}
+};
+person.getOlder();
+console.log(person);
+```
