@@ -57,3 +57,19 @@ let message = `私が好きな食べ物は、${foods.map(function(foods){  retur
 `` output`"a","b"`; `` 丸括弧の代わりにバッククオートを使用する
 第一引数がバッククオートで囲った部分のエクスプレッション以外の部分の配列。
 第二引数以降がエクスプレッション部分(レスト演算子を使うと配列でまとめて取れる)。
+
+### raw
+エスケープシーケンスを文字列として表示する
+```
+function output(string, ...values) {
+  console.log(string[0]);
+  console.log(string.raw[0]);
+}
+output `私の名前は太郎です。\n18才です。`;
+```
+
+### String.raw``
+Stringでも同じことができる
+```
+console.log(String.raw`あいう\nえお`);
+```
