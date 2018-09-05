@@ -44,12 +44,19 @@ function(callback, callback_arg) {
 
 ## forEach
 ```
-string.forEach((string, index) => {
+strings.forEach((string, index) => {
     message += string;
     if (index < values.length) {
       message += `<b>${values[index]}<b>`
     }
   });
+```
+```
+arr.forEach(function(value,index,arry) { ... });
+// arr: 配列
+// 引数 value: イテレート処理を行う配列の要素
+// 引数 index: 配列の要素のインデックス
+// 引数 arr: forEachを適用している
 ```
 
 
