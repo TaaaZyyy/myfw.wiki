@@ -43,6 +43,7 @@ function(callback, callback_arg) {
 `Array.prototype.slice.call(arguments)`
 
 ## forEach
+配列の繰り返し処理
 ```
 strings.forEach((string, index) => {
     message += string;
@@ -56,9 +57,18 @@ arr.forEach(function(value,index,arry) { ... });
 // arr: 配列
 // 引数 value: イテレート処理を行う配列の要素
 // 引数 index: 配列の要素のインデックス
-// 引数 arr: forEachを適用している
+// 引数 arr: forEachを適用している配列
 ```
 
 
 
 ## map関数
+配列を処理して新たな配列をつくる
+```
+arr.map(function(value,index,arry){...});
+// arr: 配列
+// 引数 value: イテレート処理を行う配列の要素
+// 引数 index: 配列の要素のインデックス
+// 引数 arr: mapを適用している配列
+// 戻り値: 新たな配列の1要素
+```
