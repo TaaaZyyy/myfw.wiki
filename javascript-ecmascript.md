@@ -114,3 +114,51 @@ let person = {
 person.getOlder();
 console.log(person);
 ```
+
+
+## モジュール(外部ファイル)
+### モジュール化(外部ファイル化)
+`` export function add(a, b) { ``
+↓
+```
+import {add} from "./add";
+let value = add(3,2);
+```
+
+### エイリアス
+```
+import {add as myAdd} from "./add";
+let value2 = myAdd(3,2);
+```
+
+### ワイルドカード
+```
+import * as myAll from "./add";
+let value = myAll.add(3,2);
+```
+
+### 重複呼び出し
+import {add} from "./add";
+import {add as myAdd} from "./add";
+// import {
+//   add as myAdd,
+//   sub as mySub,
+//   someone as guy
+// } from "./add";
+import * as myAll from "./add";
+export function add(a, b) {
+  return a + b;
+}
+export * from "./util";
+### default
+変数、関数、クラスを呼び出せる
+```
+export default {
+  name: "Tom",
+  add: add
+}
+```
+↓
+```
+import myAll from "./add";
+```
