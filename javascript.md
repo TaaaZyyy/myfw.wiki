@@ -72,3 +72,26 @@ arr.map(function(value,index,arry){...});
 // 引数 arr: mapを適用している配列
 // 戻り値: 新たな配列の1要素
 ```
+
+
+
+
+## クラス宣言
+* 無名関数によるコンストラクタ
+* コンストラクタの中でthisを使い、プロパティに値を設定
+* newを使い、インスタンス化
+* メソッドを定義するときはprototypeを使用する
+* cf.エクマスクリプトのクラス宣言(Javaに似た形)
+
+```
+var Person = function(name, age) {
+  this.name = name;
+  this.age = age;
+};
+Person.prototype.jump = function() {
+  console.log("Jump!");
+};
+var person = new Person("Tarou", 30);
+person;
+person.jump();
+```
