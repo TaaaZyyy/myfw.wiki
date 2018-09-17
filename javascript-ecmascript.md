@@ -138,6 +138,7 @@ let value = myAll.add(3,2);
 ```
 
 ### 重複呼び出し
+```
 import {add} from "./add";
 import {add as myAdd} from "./add";
 // import {
@@ -150,6 +151,7 @@ export function add(a, b) {
   return a + b;
 }
 export * from "./util";
+```
 ### default
 変数、関数、クラスを呼び出せる
 ```
