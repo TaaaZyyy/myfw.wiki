@@ -234,3 +234,113 @@ name;
 // セッター
 person.name = "Jiro"
 ```
+
+
+
+
+## 分割代入
+### 配列
+簡潔かつわかりやすいコーディングが可能
+```
+var numbers = [1, 2, 3, 4];
+var [a,b,c,d] = numbers;
+// var [,,c,d] = numbers; // 一部のみ代入
+// var [,c,d] = numbers;
+[c,d] = [a,b];
+```
+```
+function setConfig([isOn, amount]) {
+  _isOn = isOn;
+  _amount = amount;
+}
+setConfig([true,29]);
+```
+
+### オブジェクト
+#### 代入先の変数名はオブジェクトのプロパティと同じにする場合
+```
+function getConfig() {
+  return {
+    isOn: true,
+    amount: 10,
+    hello: "Hello, world!",
+    shouldDelete: true
+  }
+}
+
+// 従来
+// var config = getConfig();
+// var isOn = config.isOn;
+// var amount = config.amount;
+
+// 分割代入
+let {isOn, amount} = getConfig();
+```
+#### 任意の変数名を使用する場合
+```
+function getConfig() {
+  return {
+    isOn: true,
+    amount: 10,
+    servers: {
+      a: "abcd",
+      b: "efgh"
+    }
+  }
+}
+let {
+  isOn: onOffInfo,
+  amount: dataAmount,
+  servers: {
+    a: ServerA
+  }
+} = getConfig();
+onOffInfo;
+dataAmount;
+ServerA;
+```
+
+#### オブジェクトの分割代入は仮引数で使用される
+```
+// 従来
+// var config = {};
+// function setConfig(isOn, amount) {
+//   config.isOn = isOn;
+//   config.amount = amount;
+// }
+// setConfig(true, 10);
+
+// ES
+var config = {};
+function setConfig({isOn, amount}) {
+  // 単独記述によるプロパティ宣言
+  config = {isOn,amount};
+}
+setConfig({
+  isOn: false,
+  amount: 20
+});
+config;
+```
+
+### デフォルト
+#### 配列
+```
+const arr = [1, 2];
+let [a, b=2000, c=300] = arr;
+a; // 1
+b; // 2
+c; // 300
+```
+
+#### オブジェクト
+```
+const obj = {
+  isOn: true,
+  amount: 10
+};
+var {isOn: serverOn, amount=1000, value="hoge"} = obj;
+serverOn; // true
+amount; // 10
+value; // hoge
+```
