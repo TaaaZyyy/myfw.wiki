@@ -162,3 +162,75 @@ export default {
 ```
 import myAll from "./add";
 ```
+
+
+
+## クラス
+### クラスの宣言
+```
+class Person {
+  // コンストラクタの宣言
+  constructor(name, age) {
+    // プロパティの宣言
+    this.name = name;
+    this.age = age;
+  }
+  // メソッド宣言
+  jump() {
+    console.log("Jump!");
+  }
+}
+```
+
+### 継承
+クラスの継承
+extendsを使用
+コンストラクタで親のコンストラクタを呼び出す必要がある
+メソッドの上書きも可能
+```
+class Employee extends Person {
+  constructor(name, age, years) {
+    super(name, age);
+    this.years = years;
+  }
+```
+
+### 親クラスのメソッド
+super.親クラスのメソッド名
+でオーバーライド前のメソッドにアクセス可能
+
+### 静的メソッド
+宣言
+```
+// 静的な宣言の例 (クラスブロックの中で)
+   static setName(person, name) {
+       person.name = name;
+   }
+```
+```
+// 静的メソッドの使用
+Person.setName(employee, "二郎");
+```
+
+### ゲッターとセッター
+```
+class Person {
+  constructor(name, age) {
+    this._name = name;
+    this._age = age;
+  }
+  get name() {
+    return `「${this._name}」`
+  }
+  set name(name) {
+    this._name = name;
+  }
+}
+let person = new Person("Taro", 20);
+person;
+// ゲッター  ()は不要
+let name = person.name;
+name;
+// セッター
+person.name = "Jiro"
+```
