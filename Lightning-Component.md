@@ -32,14 +32,22 @@ Lightning コンポーネントの構築中に、2 通りの方法でコンポ�
 
 ## form
 ### 単方向
+ボタンを押したときに反映する
+
 1. .cmp で input の aura:id を設定
-    `<input class="slds-input" aura:id="myInput" type="text"/>`
+
+    ```
+    <input class="slds-input" aura:id="myInput" type="text"/>
+    <button class="slds-button slds-button_brand slds-m-top_small" name="Update" type="submit" onclick="{!c.updateValue}">Update</button> 
+    ```
+
 2. .js で 入力値を参照
-    `var val = component.find("myInput").getElement().value;`
+
+    ```var val = component.find("myInput").getElement().value;```
 
 ### 双方向データバインド
-attributeを参照する複数の場所で即時に変更が反映される
-`<lightning:input aura:id="myInput" type="text" value="{!v.greeting}"/>`
+attributeを参照する複数の場所で即時に変更が反映される(入力しながら反映される！)
+```<lightning:input aura:id="myInput" type="text" value="{!v.greeting}"/>```
 
 
 - [フォームを使用したデータの入力 単元 | Salesforce Trailhead](https://trailhead.salesforce.com/ja/trails/lex_dev/modules/lex_dev_lc_basics/units/lex_dev_lc_basics_forms)
