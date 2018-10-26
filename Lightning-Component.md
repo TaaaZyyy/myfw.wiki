@@ -47,7 +47,10 @@ Lightning コンポーネントの構築中に、2 通りの方法でコンポ�
 
 ### 双方向データバインド
 attributeを参照する複数の場所で即時に変更が反映される(入力しながら反映される！)
-```<lightning:input aura:id="myInput" type="text" value="{!v.greeting}"/>```
+
+```
+<lightning:input aura:id="myInput" type="text" value="{!v.greeting}"/>
+```
 
 
 - [フォームを使用したデータの入力 単元 | Salesforce Trailhead](https://trailhead.salesforce.com/ja/trails/lex_dev/modules/lex_dev_lc_basics/units/lex_dev_lc_basics_forms)
