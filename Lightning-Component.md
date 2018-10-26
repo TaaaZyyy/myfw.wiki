@@ -45,7 +45,7 @@ Lightning コンポーネントの構築中に、2 通りの方法でコンポ�
 
     ```var val = component.find("myInput").getElement().value;```
 
-### 双方向データバインド
+### 双方向データバインド (バインディング)
 attributeを参照する複数の場所で即時に変更が反映される(入力しながら反映される！)
 
 ```
