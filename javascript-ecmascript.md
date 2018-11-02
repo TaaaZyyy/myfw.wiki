@@ -27,7 +27,7 @@ console.log(materials.map(x => {/* 処理 */}));
 2. コンストラクタにはふむきである
 
 
-##引数、スプレット
+## 引数、スプレット
 ### 引数のデフォルト
 ```
 function buy(item= {name:"milk"}, amount = [1,2,3]) {
