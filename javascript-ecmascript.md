@@ -346,3 +346,139 @@ serverOn; // true
 amount; // 10
 value; // hoge
 ```
+
+
+## イテラブル
+### シンボル
+```
+// シンボル
+// シンボルはプリミティブ型のデータ
+let symbol = Symbol();
+symbol;
+console.log(typeof symbol); // symbol
+
+// 引数を渡すことで独自のシンボルを作成することが可能
+// 一旦作成したシンボルはそれ自身のみと等しくなる
+// つまり比較したときにtrueとなるものをあとから作成することはできない
+let symbolA = Symbol("symbol");
+let symbolB = Symbol("symbol");
+console.log(symbolA === symbolB); // false
+
+// シンボルはオブジェクトのプロパティとして機能する
+let obj = {
+  [symbolA]: "hello, world!"
+};
+console.log(obj[symbolA]); // hello, world!
+
+// しかし、通常のプロパティとしてはアクセスできない
+// for in ループでもアクセスできない
+obj; // {}
+console.log(Object.getOwnPropertyNames(obj)); // []
+console.log(JSON.stringify(obj)); // {}
+console.log(Object.keys(obj)); // []
+
+// アクセスする方法
+// getOwnPropertySymbolsメソッド を使用する
+// 戻り値は配列
+console.log(Object.getOwnPropertySymbols(obj)); // [Symbol {}]
+firstSymbol = Object.getOwnPropertySymbols(obj)[0];
+console.log(symbolA === firstSymbol); // true
+
+// エクマスクリプトを開発している人のための機能
+// 互換性を解決するもの
+// 作成するプロパティが既存のどのプロパティと競合しないようにするためのもの
+// 一般的な開発ではあまり使用されない
+```
+
+### イテレータ
+* イテラブル
+    * イテレータを持つオブジェクト(ループ処理できるオブジェクト)
+* イテレータは、 `[Symbol.iterator]()` で取得できる
+* イテレータは `next()` を持つ
+    * `next()` を使うごとに格納しているデータを取り出す
+* `newxt()` の戻り値は `.value` と `.done` を持つ
+    * `value` : 値そのもの
+    * `done` : すでに最後まで取り出されたら `true` になる(このとき、 `value` は `undifiend` である)
+
+### カスタムイテレータ
+```
+// 従来 → インデックスを使用
+let arr = [10, 20, 30];
+for (let i = 0; i < arr.length; i++) {
+  console.log(i);
+}
+```
+```
+// イテレータ
+// 配列は自動でイテレータが設定されている
+let iter = arr[Symbol.iterator](); // ★
+console.log(iter.next()); // ​​​​​{ value: 10, done: false }​​​​
+```
+```
+// 独自のイテレータ
+// Symbol.iteratorメソッドを定義する
+let nums = {
+  [Symbol.iterator](){
+    // valueプロパティとなるデータをここに記述する
+    let data = [1,2,3,4];
+    let num = 0;
+    // next関数を返す
+    return {
+      next(){
+        return {
+          value: data[num],
+          done: num++ >= data.length
+        }
+      }
+    }
+  }
+};
+let iter = nums[Symbol.iterator]();
+console.log(iter.next()); // ​​​​​{ value: 1, done: false }​​
+```
+### for/ofループ
+```
+let arr = [10, 20, 30];
+
+// for/inループ
+for (n in arr) {
+  console.log(n); // 0,1,2
+}
+
+// for/ofループ
+for (n of arr) {
+  console.log(n); // 10, 20, 30
+}
+
+// インデックスにアクセスしたい場合
+for (n of arr.keys()) {
+  console.log(n); // 0, 1, 2
+}
+
+// インデックスと値を両方扱いたいとき
+for (n of arr.entries()) {
+  console.log(n); // [0, 10], [1,20], [2,30]
+}
+```
+
+## ジェネレータ(generator)
+### ジェネレータの宣言
+1. function*を使って宣言する
+2. 中でyieldを使う
+    yield = 産出する、生み出す
+
+ジェネレータの戻り値はイテレータ
+yield は return に似ていて、直後の値をvalueとして返す
+
+イテレータをより複雑にした処理を行い得る
+
+### メソッドジェネレータ
+
+
+### 活用例
+* フィボナッチ数列
+    * yeild で処理が止まるため、無限ループを有効活用できる
+    * next()は引数をもたせ、generatorの中で使用することができる
+        * yieldの戻り値として使用する
+        * このときはyieldで処理は止まらない
+### 簡略法
