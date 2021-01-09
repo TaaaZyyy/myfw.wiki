@@ -115,15 +115,11 @@ var: 変数。関数スコープ: 関数の中であればブロックの外で�
 let funcName1 = x => x + 1;
 let funcName2 = () => a + b;
 let funcName3 = (x, y) => x + y;
+
 let funcName4 = (a, b) => {
   let chuck = 42;
   return a + b + chuck;
 };
-
-var materials = ['Hydrogen','Helium','Lithium','Beryllium'];
-console.log(materials.map(x => x.length));
-//                       ↑ 引数  ↑ 戻り値
-console.log(materials.map(x => {/* 処理 */}));
 ```
 
 
